@@ -1,0 +1,25 @@
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "Hello from Flask"
+
+@app.route("/about")
+def about():
+    return "About Flask"
+
+@app.route("/topic/<topic_name>")
+def topic(topic_name):
+    return "Topic " + topic_name
+
+@app.route("/help/language/<language_name>/topic/<topic_name>")
+def help_language(language_name, topic_name):
+    return "Topic " + language_name + " " + topic_name
+
+
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
