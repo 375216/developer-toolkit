@@ -1,0 +1,77 @@
+rresources = [
+    {
+        "title": "Introduction to Python",
+        "subject": "Programming",
+        "difficulty": "Beginner"
+    },
+    {
+        "title": "Python Loops and Functions",
+        "subject": "Science",
+        "difficulty": "Intermediate"
+    },
+    {
+        "title": "HTML and CSS Basics",
+        "subject": "English",
+        "difficulty": "Beginner"
+    },
+    {
+        "title": "Advanced JavaScript",
+        "subject": "computer science",
+        "difficulty": "Advanced"
+    },
+    {
+        "title": "Algebra Fundamentals",
+        "subject": "Mathematics",
+        "difficulty": "Beginner"
+    }]
+
+# finction to display all resources
+
+def display_all_resources():
+    print("/n All learner Resource")
+
+    for resources in rresources:
+        print(resources)
+        print("Title:", resources["title"])
+        print("Subject:", resources["subject"])
+        print("Difficulty:", resources["difficulty"])
+
+# Function to display all resources for a chosen subject
+
+def display_resources_by_subject():
+    subject_choice = input("/n Enter the subject you want:")
+
+    found = False
+    for resources in rresources:
+        if resources["subject"].lower() == subject_choice.lower():
+            print("")
+            print("Title:", resources["title"])
+            print("Subject:", resources["subject"])
+            print("Difficulty:", resources["difficulty"])
+            found = True
+
+    if found == False:
+        print("Sory,no resources found for this subject.")
+
+# Main program
+
+while True:
+    print("\n===== LEARNING RESOURCE MENU =====")
+    print("1. Display all resources")
+    print("2. Search resources by subject")
+    print("3. Exit")
+
+    choice = input("\nEnter your choice (1-3): ")
+
+    if choice == "1":
+        display_all_resources()
+
+    elif choice == "2":
+        display_resources_by_subject()
+
+    elif choice == "3":
+        print("Thank you for using the resource system!")
+        break
+
+    else:
+        print("Invalid choice. Please enter 1, 2 or 3.")
